@@ -32,7 +32,7 @@ export default function SignupPage() {
     try {
       setLoading(true);
       await axios.post("/api/users/signup", user);
-      router.push("/accountcreated");
+      router.push("/auth_components/accountcreated");
     } catch (error: any) {
       const errorMessage =
         error.response?.data?.error ||
@@ -88,7 +88,7 @@ export default function SignupPage() {
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-gray-200 bg-white/95 p-8 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            {loading ? "Taking off..." : "Create an account"}
+            {loading ? "Here we go!" : "Create an account"}
           </h1>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
             Enter your details below to get started.
@@ -157,7 +157,7 @@ export default function SignupPage() {
               {buttonDisabled
                 ? "No signup"
                 : loading
-                  ? "Taking off..."
+                  ? "Creating Account"
                   : "Create Account"}
             </button>
 

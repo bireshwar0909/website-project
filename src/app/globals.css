@@ -168,7 +168,7 @@ header:has(> nav) {
 
 header > nav {
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible !important;
   flex-wrap: nowrap !important;
   scrollbar-width: none;
 }
@@ -250,6 +250,7 @@ html[data-theme="liquid-glass"] a[class*="rounded-2xl"]:hover {
   border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
+html[data-theme="liquid-glass"] [class*="bg-zinc-50"],
 html[data-theme="liquid-glass"] [class*="bg-zinc-100"],
 html[data-theme="liquid-glass"] [class*="bg-zinc-200"] {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -355,6 +356,7 @@ html[data-theme="terminal"] a[class*="rounded-2xl"]:hover {
   box-shadow: 0 0 22px rgba(16, 185, 129, 0.16) !important;
 }
 
+html[data-theme="terminal"] [class*="bg-zinc-50"],
 html[data-theme="terminal"] [class*="bg-zinc-100"],
 html[data-theme="terminal"] [class*="bg-zinc-200"] {
   background: rgba(16, 185, 129, 0.1) !important;
@@ -423,11 +425,4 @@ html[data-theme="terminal"] header nav a {
   padding-left: 0.75rem !important;
   padding-right: 0.75rem !important;
   font-size: 0.8125rem !important;
-}
-
-/* DELETE OR UPDATE THIS in src/app/globals.css */
-header > nav {
-  max-width: 100%;
-  overflow: visible !important;
-  flex-wrap: nowrap !important;
 }
