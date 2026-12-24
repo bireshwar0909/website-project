@@ -69,7 +69,7 @@ export default function Navbar() {
       await axios.get("/api/users/logout");
       setIsAuthenticated(false);
       setMenuOpen(false);
-      router.push("/login");
+      router.push("/myprofile"); // Redirect to a safe page after logout
       router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
