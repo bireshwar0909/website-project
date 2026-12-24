@@ -40,7 +40,7 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
     const actionText = isVerify ? "verify your email" : "reset your password";
 
     const mailOptions = {
-      from: `"Website Project" <${process.env.EMAIL_USER}>`,
+      from: `"Bireshwar" <${process.env.EMAIL_USER}>`,
       to: email,
       subject,
       text: `Please ${actionText} by opening this link in your browser:\n\n${actionUrl}\n\nThis link will expire in 1 hour.`,
