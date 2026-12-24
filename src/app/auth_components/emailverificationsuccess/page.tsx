@@ -118,7 +118,7 @@ export default function EmailVerifiedPage() {
 
             <div className="mt-8 space-y-3">
               <Link
-                href="/login"
+                href="/auth_components/login"
                 className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
               >
                 Log in
@@ -145,14 +145,14 @@ export default function EmailVerifiedPage() {
 
             <div className="mt-8 space-y-3">
               <Link
-                href="/signup"
+                href="/auth_components/signup"
                 className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
               >
                 Back to Sign up
               </Link>
 
               <Link
-                href="/login"
+                href="/auth_components/login"
                 className="flex w-full items-center justify-center rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
               >
                 Log in
@@ -171,7 +171,7 @@ export default function EmailVerifiedPage() {
             </p>
             <div className="mt-8">
               <Link
-                href="/login"
+                href="/auth_components/login"
                 className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
               >
                 Log in

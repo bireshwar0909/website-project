@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 
 interface FeedbackItem {
   _id: string;
@@ -215,13 +215,13 @@ export default function FeedbackPage() {
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <Link
-                  href="/login"
+                  href="/auth_components/login"
                   className="rounded-lg bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
                 >
                   Log in
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/auth_components/signup"
                   className="rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
                   Sign up

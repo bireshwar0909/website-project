@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 
 export default function LogoutPage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function LogoutPage() {
     setError("");
     try {
       await axios.get("/api/users/logout");
-      router.push("/login");
+      router.push("/auth_components/login");
     } catch (err: any) {
       setError(
         err.response?.data?.error || "Could not log out. Please try again."

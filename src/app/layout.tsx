@@ -1,6 +1,6 @@
 import { Toaster } from "react-hot-toast";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { ThemeProvider } from "@/helping_components/ThemeProvider";
+import ThemeSwitcher from "@/helping_components/ThemeSwitcher";
 import "./globals.css";
 
 export default function RootLayout({

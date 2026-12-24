@@ -31,7 +31,7 @@ export default function WelcomePage() {
 
   const handleEnter = () => {
     // Replace this with your navigation or action (e.g., router.push('/dashboard'))
-    router.push("/myprofile");
+    router.push("/navbar_components/myprofile");
   };
 
   return (

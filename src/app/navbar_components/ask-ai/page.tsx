@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
 import ReactMarkdown from "react-markdown";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 
 const MAX_QUESTIONS = 9;
 
@@ -253,14 +253,14 @@ export default function AskAIPage() {
               <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
                 Want to ask more or unlimited questions? Just{" "}
                 <Link
-                  href="/login"
+                  href="/auth_components/login"
                   className="font-semibold text-zinc-900 underline underline-offset-4 hover:text-zinc-700 dark:text-zinc-50 dark:hover:text-zinc-300"
                 >
                   log in
                 </Link>{" "}
                 or{" "}
                 <Link
-                  href="/signup"
+                  href="/auth_components/signup"
                   className="font-semibold text-zinc-900 underline underline-offset-4 hover:text-zinc-700 dark:text-zinc-50 dark:hover:text-zinc-300"
                 >
                   create an account

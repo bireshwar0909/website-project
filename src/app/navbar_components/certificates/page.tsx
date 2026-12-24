@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 import CertificatesList, { type CertificateItem } from "./CertificatesList";
 
 // ==========================================

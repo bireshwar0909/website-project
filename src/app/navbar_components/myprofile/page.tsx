@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/NavBar"; // Change to "@/components/Navbar" if moved
+import Navbar from "@/helping_components/NavBar"; // Change to "@/components/Navbar" if moved
 
 
 

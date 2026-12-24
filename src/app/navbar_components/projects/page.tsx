@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 import { connect } from "@/dbConfig/dbConfig";
 import Project from "@/models/projectModel";
 

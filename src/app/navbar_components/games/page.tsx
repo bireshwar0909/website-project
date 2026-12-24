@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Navbar from "@/components/NavBar";
+import Navbar from "@/helping_components/NavBar";
 
 type GameId =
   | "tic-tac-toe"

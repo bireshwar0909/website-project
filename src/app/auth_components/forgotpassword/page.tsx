@@ -18,6 +18,7 @@ export default function ForgotPasswordPage() {
     const params = new URLSearchParams(window.location.search);
     const urlEmail = params.get("email");
     if (urlEmail) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEmail(urlEmail);
     }
   }, []);
@@ -51,6 +52,7 @@ export default function ForgotPasswordPage() {
 
       setSuccess(true);
       toast.success("Password changed successfully!");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       const errorMessage =
         err.response?.data?.error ||
@@ -128,7 +130,7 @@ export default function ForgotPasswordPage() {
 
             <div className="mt-8">
               <Link
-                href="/login"
+                href="/auth_components/login"
                 className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
               >
                 Log in
@@ -217,7 +219,7 @@ export default function ForgotPasswordPage() {
                 </button>
 
                 <Link
-                  href="/login"
+                  href="/auth_components/login"
                   className="flex w-full items-center justify-center rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:focus-visible:outline-zinc-50"
                 >
                   Back to log in

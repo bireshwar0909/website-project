@@ -2,7 +2,7 @@ import nodemailer from "nodemailer";
 import User from "@/models/userModel";
 import bcryptjs from "bcryptjs";
 
-const success = "emailverificationsuccess";
+const success = "auth_components/emailverificationsuccess";
 
 export const sendEmail = async ({ email, emailType, userId }: any) => {
   try {

@@ -30,7 +30,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/myprofile");
+      router.push("/navbar_components/myprofile");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
@@ -113,7 +113,7 @@ export default function LoginPage() {
                 Password
               </label>
               <Link
-                href="/forgotpassword"
+                href="/auth_components/forgotpassword"
                 className="text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
               >
                 Forgot password?
@@ -157,7 +157,7 @@ export default function LoginPage() {
         <p className="mt-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
           Don&apos;t have an account?{" "}
           <Link
-            href="/signup"
+            href="/auth_components/signup"
             className="font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-50"
           >
             Sign up

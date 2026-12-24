@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 
 const NAV_ITEMS = [
-  { href: "/myprofile", label: "Profile" },
-  { href: "/certificates", label: "Certifications" },
-  { href: "/projects", label: "Projects" },
-  { href: "/feedback", label: "Give Feedback" },
-  { href: "/ask-ai", label: "Ask AI" },
-  { href: "/games", label: "Games" },
+  { href: "/navbar_components/myprofile", label: "Profile" },
+  { href: "/navbar_components/certificates", label: "Certifications" },
+  { href: "/navbar_components/projects", label: "Projects" },
+  { href: "/navbar_components/feedback", label: "Give Feedback" },
+  { href: "/navbar_components/ask-ai", label: "Ask AI" },
+  { href: "/navbar_components/games", label: "Games" },
 ];
 
 export default function Navbar() {
@@ -69,7 +69,7 @@ export default function Navbar() {
       await axios.get("/api/users/logout");
       setIsAuthenticated(false);
       setMenuOpen(false);
-      router.push("/myprofile"); // Redirect to a safe page after logout
+      router.push("/navbar_components/myprofile"); // Redirect to a safe page after logout
       router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
@@ -164,14 +164,14 @@ export default function Navbar() {
               ) : (
                 <div className="flex flex-col gap-0.5">
                   <Link
-                    href="/login"
+                    href="/auth_components/login"
                     onClick={() => setMenuOpen(false)}
                     className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
                     Log in
                   </Link>
                   <Link
-                    href="/signup"
+                    href="/auth_components/signup"
                     onClick={() => setMenuOpen(false)}
                     className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
