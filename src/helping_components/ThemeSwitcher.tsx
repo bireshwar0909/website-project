@@ -8,6 +8,7 @@ const THEME_OPTIONS: { id: AppTheme; label: string; desc: string }[] = [
   { id: "basic", label: "Basic", desc: "Clean & minimal" },
   { id: "liquid-glass", label: "Liquid Glass", desc: "Monochrome smoked glass" },
   { id: "terminal", label: "Terminal", desc: "Phosphor green console" },
+  { id: "crimson", label: "Crimson", desc: "Red & white / black console" },
 ];
 
 export default function ThemeSwitcher() {

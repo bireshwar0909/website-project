@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type AppTheme = "basic" | "liquid-glass" | "terminal";
+export type AppTheme = "basic" | "liquid-glass" | "terminal" | "crimson";
 
 interface ThemeContextType {
   theme: AppTheme;
@@ -17,7 +17,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY) as AppTheme | null;
-    if (saved === "basic" || saved === "liquid-glass" || saved === "terminal") {
+    if (
+      saved === "basic" ||
+      saved === "liquid-glass" ||
+      saved === "terminal" ||
+      saved === "crimson"
+    ) {
       setThemeState(saved);
       document.documentElement.setAttribute("data-theme", saved);
     } else {

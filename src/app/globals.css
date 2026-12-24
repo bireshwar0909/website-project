@@ -434,3 +434,125 @@ html[data-theme="liquid-glass"] .animate-blink {
   box-shadow: none !important;
   border: none !important;
 }
+
+
+
+/* =========================================
+   Crimson Theme — Light Mode (Red & White)
+   ========================================= */
+html[data-theme="crimson"] body,
+html[data-theme="crimson"] body main {
+  background: #fff5f5 !important;
+  color: #7f1d1d !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Cards, navbar & containers */
+html[data-theme="crimson"] nav,
+html[data-theme="crimson"] [class*="bg-white"],
+html[data-theme="crimson"] [class*="rounded-2xl"][class*="border"] {
+  background: #ffffff !important;
+  border-color: #ef4444 !important;
+  color: #7f1d1d !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Typography */
+html[data-theme="crimson"] h1,
+html[data-theme="crimson"] h2,
+html[data-theme="crimson"] h3,
+html[data-theme="crimson"] .text-zinc-900 {
+  color: #991b1b !important;
+}
+
+html[data-theme="crimson"] p,
+html[data-theme="crimson"] label,
+html[data-theme="crimson"] .text-zinc-700,
+html[data-theme="crimson"] .text-zinc-600,
+html[data-theme="crimson"] .text-zinc-500 {
+  color: #b91c1c !important;
+}
+
+/* Inputs & buttons */
+html[data-theme="crimson"] input,
+html[data-theme="crimson"] textarea {
+  background: #fff5f5 !important;
+  border: 1px solid #ef4444 !important;
+  color: #7f1d1d !important;
+}
+
+html[data-theme="crimson"] .animate-blink {
+  background: #991b1b !important;
+}
+
+/* Keep toggle switch readable */
+html[data-theme="crimson"] button[role="switch"] {
+  background: #fecaca !important;
+  border: 1px solid #ef4444 !important;
+}
+html[data-theme="crimson"] button[role="switch"] span {
+  background: #dc2626 !important;
+}
+
+/* =========================================
+   Crimson Theme — Dark Mode (Red & Black)
+   ========================================= */
+html.dark[data-theme="crimson"] body,
+html.dark[data-theme="crimson"] body main {
+  background: #0a0000 !important;
+  color: #ff4d4d !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Cards, navbar & containers */
+html.dark[data-theme="crimson"] nav,
+html.dark[data-theme="crimson"] [class*="bg-white"],
+html.dark[data-theme="crimson"] [class*="dark:bg-zinc-950"],
+html.dark[data-theme="crimson"] [class*="rounded-2xl"][class*="border"] {
+  background: #120000 !important;
+  border-color: #ff2e2e !important;
+  color: #ff4d4d !important;
+  box-shadow: 0 0 12px rgba(255, 46, 46, 0.18) !important;
+}
+
+/* Typography */
+html.dark[data-theme="crimson"] h1,
+html.dark[data-theme="crimson"] h2,
+html.dark[data-theme="crimson"] h3,
+html.dark[data-theme="crimson"] .text-zinc-900,
+html.dark[data-theme="crimson"] .dark\:text-zinc-50 {
+  color: #ff2e2e !important;
+  text-shadow: 0 0 8px rgba(255, 46, 46, 0.45);
+}
+
+html.dark[data-theme="crimson"] p,
+html.dark[data-theme="crimson"] label,
+html.dark[data-theme="crimson"] .text-zinc-700,
+html.dark[data-theme="crimson"] .text-zinc-600,
+html.dark[data-theme="crimson"] .text-zinc-500,
+html.dark[data-theme="crimson"] .dark\:text-zinc-300,
+html.dark[data-theme="crimson"] .dark\:text-zinc-400 {
+  color: #ff6b6b !important;
+}
+
+/* Inputs & buttons */
+html.dark[data-theme="crimson"] input,
+html.dark[data-theme="crimson"] textarea {
+  background: #0a0000 !important;
+  border: 1px solid #ff2e2e !important;
+  color: #ff4d4d !important;
+}
+
+html.dark[data-theme="crimson"] .animate-blink {
+  background: #ff2e2e !important;
+  box-shadow: 0 0 6px #ff2e2e;
+}
+
+/* Keep toggle switch readable */
+html.dark[data-theme="crimson"] button[role="switch"] {
+  background: #2b0000 !important;
+  border: 1px solid #ff2e2e !important;
+}
+html.dark[data-theme="crimson"] button[role="switch"] span {
+  background: #ff2e2e !important;
+}

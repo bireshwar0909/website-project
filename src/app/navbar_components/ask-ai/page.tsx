@@ -20,7 +20,7 @@ export default function AskAIPage() {
     {
       id: "welcome",
       role: "assistant",
-      content: `Hi! Ask me anything about me — my skills, projects, certifications, or how to get in touch.`,
+      content: `Hi! Ask me anything about Bireshwar — his skills, projects, certifications, or how to get in touch with him.`,
     },
   ]);
   const [questionsUsed, setQuestionsUsed] = useState(0);
@@ -236,7 +236,7 @@ export default function AskAIPage() {
                 placeholder={
                   limitReached
                     ? `Limit reached (${MAX_QUESTIONS}/${MAX_QUESTIONS} used)`
-                    : "Ask something about me..."
+                    : "Ask something about Bireshwar..."
                 }
                 className="flex-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20"
               />

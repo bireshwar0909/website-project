@@ -1,15 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import Navbar from "@/helping_components/NavBar"; // Change to "@/components/Navbar" if moved
-
-
 
 // ==========================================
 // 1. Your Profile Variables (edit these)
 // ==========================================
 const PROFILE_PHOTO_PATH = "/images/profile.png"; // Place your image in public/images/profile.png
+const RESUME_PATH = "/resume/resume.pdf"; // Place your PDF in public/resume/resume.pdf
 const PROFILE_NAME = "Bireshwar Deb";
 const PROFILE_ROLE = "Full-Stack, AI Engineer / Applied LLM Engineer";
 const GITHUB_URL = "https://github.com/bireshwar0909";
@@ -359,6 +357,36 @@ export default function MyProfilePage() {
   const [selectedPhaseId, setSelectedPhaseId] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedCourses, setExpandedCourses] = useState<Record<string, boolean>>({});
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [experienceOpen, setExperienceOpen] = useState(false);
+
+  // Close open modals with the Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setResumeOpen(false);
+        setExperienceOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Hide the navbar & lock background scrolling while a modal is open
+  useEffect(() => {
+    if (resumeOpen || experienceOpen) {
+      document.body.classList.add("certificate-open");
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.classList.remove("certificate-open");
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.classList.remove("certificate-open");
+      document.body.style.overflow = "";
+    };
+  }, [resumeOpen, experienceOpen]);
 
   const totalCourses = useMemo(
     () => PHASES.reduce((sum, phase) => sum + phase.courses.length, 0),
@@ -409,301 +437,400 @@ export default function MyProfilePage() {
     }
   };
 
- return (
-  <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-gray-100 px-4 pt-28 pb-20 transition-colors duration-200 dark:bg-zinc-900">
-    {/* Shared Floating Navbar */}
-    <Navbar />
+  return (
+    <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-gray-100 px-4 pt-28 pb-20 transition-colors duration-200 dark:bg-zinc-900">
+      {/* Shared Floating Navbar */}
+      <Navbar />
 
-    {/* Bouncing Background Shapes */}
-    <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-      aria-hidden="true"
-    >
+      {/* Bouncing Background Shapes */}
       <div
-        className="absolute top-[10%] left-[6%] h-16 w-16 animate-bounce rounded-full bg-zinc-300/70 dark:bg-zinc-700/50"
-        style={{ animationDuration: "3.2s", animationDelay: "0s" }}
-      />
-      <div
-        className="absolute top-[18%] right-[10%] h-12 w-12 animate-bounce rounded-xl bg-gray-300/80 dark:bg-zinc-800/70"
-        style={{ animationDuration: "2.8s", animationDelay: "0.4s" }}
-      />
-      <div
-        className="absolute bottom-[18%] left-[12%] h-20 w-20 animate-bounce rounded-2xl bg-zinc-200/90 dark:bg-zinc-800/60"
-        style={{ animationDuration: "3.8s", animationDelay: "0.8s" }}
-      />
-      <div
-        className="absolute right-[8%] bottom-[14%] h-14 w-14 animate-bounce rounded-full bg-gray-400/30 dark:bg-zinc-600/40"
-        style={{ animationDuration: "3.0s", animationDelay: "1.2s" }}
-      />
-      <div
-        className="absolute top-[52%] left-[4%] h-10 w-10 animate-bounce rounded-lg bg-zinc-300/60 dark:bg-zinc-700/40"
-        style={{ animationDuration: "2.5s", animationDelay: "0.2s" }}
-      />
-      <div
-        className="absolute top-[45%] right-[5%] h-24 w-24 animate-bounce rounded-full bg-gray-200/80 dark:bg-zinc-800/50"
-        style={{ animationDuration: "4.2s", animationDelay: "0.6s" }}
-      />
-    </div>
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute top-[10%] left-[6%] h-16 w-16 animate-bounce rounded-full bg-zinc-300/70 dark:bg-zinc-700/50"
+          style={{ animationDuration: "3.2s", animationDelay: "0s" }}
+        />
+        <div
+          className="absolute top-[18%] right-[10%] h-12 w-12 animate-bounce rounded-xl bg-gray-300/80 dark:bg-zinc-800/70"
+          style={{ animationDuration: "2.8s", animationDelay: "0.4s" }}
+        />
+        <div
+          className="absolute bottom-[18%] left-[12%] h-20 w-20 animate-bounce rounded-2xl bg-zinc-200/90 dark:bg-zinc-800/60"
+          style={{ animationDuration: "3.8s", animationDelay: "0.8s" }}
+        />
+        <div
+          className="absolute right-[8%] bottom-[14%] h-14 w-14 animate-bounce rounded-full bg-gray-400/30 dark:bg-zinc-600/40"
+          style={{ animationDuration: "3.0s", animationDelay: "1.2s" }}
+        />
+        <div
+          className="absolute top-[52%] left-[4%] h-10 w-10 animate-bounce rounded-lg bg-zinc-300/60 dark:bg-zinc-700/40"
+          style={{ animationDuration: "2.5s", animationDelay: "0.2s" }}
+        />
+        <div
+          className="absolute top-[45%] right-[5%] h-24 w-24 animate-bounce rounded-full bg-gray-200/80 dark:bg-zinc-800/50"
+          style={{ animationDuration: "4.2s", animationDelay: "0.6s" }}
+        />
+      </div>
 
-    {/* Main Content Wrapper */}
-    <div className="relative z-10 w-full max-w-5xl space-y-8">
-      {/* 1. Hero Profile Card */}
-      <section className="rounded-2xl border border-gray-200 bg-white/95 p-8 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
-          {/* Profile Photo */}
-          <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-zinc-200 bg-zinc-100 shadow-xs dark:border-zinc-700 dark:bg-zinc-800">
-            <img
-              src={PROFILE_PHOTO_PATH}
-              alt="Profile photo"
-              className="h-full w-full object-cover"
-            />
-          </div>
+      {/* Main Content Wrapper */}
+      <div className="relative z-10 w-full max-w-5xl space-y-8">
+        {/* 1. Hero Profile Card */}
+        <section className="rounded-2xl border border-gray-200 bg-white/95 p-8 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95">
+          <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
+            {/* Profile Photo */}
+            <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-zinc-200 bg-zinc-100 shadow-xs dark:border-zinc-700 dark:bg-zinc-800">
+              <img
+                src={PROFILE_PHOTO_PATH}
+                alt="Profile photo"
+                className="h-full w-full object-cover"
+              />
+            </div>
 
-          {/* Bio & Links */}
-          <div className="flex-1 text-center md:text-left">
-            <h1 className="text-[31.5px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              {PROFILE_NAME}
-            </h1>
-            <p className="mt-1 text-[15.5px] font-medium text-zinc-500 dark:text-zinc-400">
-              {PROFILE_ROLE}
-            </p>
-            <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Trained end-to-end across {totalCourses} technical courses in{" "}
-              {PHASES.length} phases—from low-level C memory management and Java
-              DSA to full-stack web &amp; mobile apps, cloud DevOps, and
-              production Agentic AI.
-            </p>
+            {/* Bio & Links */}
+            <div className="flex-1 text-center md:text-left">
+              <h1 className="text-[31.5px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                {PROFILE_NAME}
+              </h1>
+              <p className="mt-1 text-[15.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                {PROFILE_ROLE}
+              </p>
+              <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Trained end-to-end across {totalCourses} technical courses in{" "}
+                {PHASES.length} phases—from low-level C memory management and Java
+                DSA to full-stack web &amp; mobile apps, cloud DevOps, and
+                production Agentic AI.
+              </p>
 
-            {/* Action Buttons */}
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-              >
-                <svg
-                  className="h-3.5 w-3.5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
+              {/* Action Buttons */}
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start">
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
                 >
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                GitHub
-              </a>
+                  <svg
+                    className="h-3.5 w-3.5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                  GitHub
+                </a>
 
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[13.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-              >
-                <svg
-                  className="h-3.5 w-3.5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[13.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
                 >
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-                LinkedIn
-              </a>
+                  <svg
+                    className="h-3.5 w-3.5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                  LinkedIn
+                </a>
 
-              <Link
-                href="/ask-ai"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[13.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-              >
-                Ask AI about me
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[13.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  Resume
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setExperienceOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[13.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  Experience
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Stats */}
+            <div className="grid w-full grid-cols-3 gap-3 md:w-auto md:grid-cols-1 md:border-l md:border-gray-200 md:pl-6 dark:md:border-zinc-800">
+              <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
+                <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
+                  {totalCourses}
+                </div>
+                <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                  Courses
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
+                <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
+                  {PHASES.length}
+                </div>
+                <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                  Phases
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
+                <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
+                  4
+                </div>
+                <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                  Pillars
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* Quick Stats */}
-          <div className="grid w-full grid-cols-3 gap-3 md:w-auto md:grid-cols-1 md:border-l md:border-gray-200 md:pl-6 dark:md:border-zinc-800">
-            <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
-              <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
-                {totalCourses}
-              </div>
-              <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
-                Courses
-              </div>
-            </div>
-            <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
-              <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
-                {PHASES.length}
-              </div>
-              <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
-                Phases
-              </div>
-            </div>
-            <div className="rounded-xl bg-zinc-100 px-4 py-2.5 text-center dark:bg-zinc-900">
-              <div className="text-[21.5px] font-bold text-zinc-900 dark:text-zinc-50">
-                4
-              </div>
-              <div className="text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
-                Pillars
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Clickable Core Pillars ("What All of This Means Together") */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {PILLARS.map((pillar) => (
-          <button
-            key={pillar.id}
-            type="button"
-            onClick={() => {
-              setSelectedPhaseId(pillar.phases[0]);
-              setSearchQuery("");
-            }}
-            className="group cursor-pointer rounded-2xl border border-gray-200 bg-white/95 p-4 text-left shadow-sm backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/95 dark:hover:border-zinc-600"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-50">
-                {pillar.label}
-              </h2>
-              <span className="text-[13.5px] text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-50">
-                →
-              </span>
-            </div>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-              {pillar.detail}
-            </p>
-          </button>
-        ))}
-      </section>
-
-      {/* 3. Interactive Filter Bar (Phase Tabs + Search + Expand All) */}
-      <section className="space-y-4 rounded-2xl border border-gray-200 bg-white/95 p-5 shadow-sm backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-950/95">
-        {/* Phase Pills */}
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedPhaseId("all")}
-            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
-              selectedPhaseId === "all"
-                ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
-                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-            }`}
-          >
-            All Phases ({totalCourses})
-          </button>
-          {PHASES.map((phase) => (
+        {/* 2. Clickable Core Pillars ("What All of This Means Together") */}
+        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PILLARS.map((pillar) => (
             <button
-              key={phase.id}
+              key={pillar.id}
               type="button"
-              onClick={() => setSelectedPhaseId(phase.id)}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[15.5px] font-medium transition-colors ${
-                selectedPhaseId === phase.id
+              onClick={() => {
+                setSelectedPhaseId(pillar.phases[0]);
+                setSearchQuery("");
+              }}
+              className="group cursor-pointer rounded-2xl border border-gray-200 bg-white/95 p-4 text-left shadow-sm backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/95 dark:hover:border-zinc-600"
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-50">
+                  {pillar.label}
+                </h2>
+                <span className="text-[13.5px] text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-50">
+                  →
+                </span>
+              </div>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {pillar.detail}
+              </p>
+            </button>
+          ))}
+        </section>
+
+        {/* 3. Interactive Filter Bar (Phase Tabs + Search + Expand All) */}
+        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white/95 p-5 shadow-sm backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-950/95">
+          {/* Phase Pills */}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedPhaseId("all")}
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors ${
+                selectedPhaseId === "all"
                   ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
               }`}
             >
-              {phase.number}. {phase.shortTitle} ({phase.courses.length})
+              All Phases ({totalCourses})
             </button>
-          ))}
-        </div>
-
-        {/* Search & Expand Toggle */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search skills or courses (e.g., Python, Docker, React, Agentic AI)..."
-            className="flex-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-[15.5px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20"
-          />
-          <button
-            type="button"
-            onClick={handleToggleAll}
-            disabled={visibleCourseIds.length === 0}
-            className="shrink-0 cursor-pointer rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[15.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-          >
-            {allExpanded ? "Collapse all" : "Expand all"}
-          </button>
-        </div>
-      </section>
-
-      {/* 4. Interactive Phase & Course Roadmap */}
-      <section className="space-y-6">
-        {filteredPhases.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white/95 p-8 text-center text-[15.5px] text-zinc-500 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-400">
-            No courses matched &ldquo;{searchQuery}&rdquo;. Try another keyword.
+            {PHASES.map((phase) => (
+              <button
+                key={phase.id}
+                type="button"
+                onClick={() => setSelectedPhaseId(phase.id)}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[15.5px] font-medium transition-colors ${
+                  selectedPhaseId === phase.id
+                    ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
+                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {phase.number}. {phase.shortTitle} ({phase.courses.length})
+              </button>
+            ))}
           </div>
-        ) : (
-          filteredPhases.map((phase) => (
-            <div
-              key={phase.id}
-              className="rounded-2xl border border-gray-200 bg-white/95 p-6 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95"
+
+          {/* Search & Expand Toggle */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search skills or courses (e.g., Python, Docker, React, Agentic AI)..."
+              className="flex-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-[15.5px] text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20"
+            />
+            <button
+              type="button"
+              onClick={handleToggleAll}
+              disabled={visibleCourseIds.length === 0}
+              className="shrink-0 cursor-pointer rounded-lg border border-gray-300 bg-transparent px-4 py-2 text-[15.5px] font-medium text-zinc-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
             >
-              {/* Phase Header */}
-              <div className="mb-5 border-b border-gray-100 pb-4 dark:border-zinc-800">
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded-md bg-zinc-900 px-2 py-0.5 text-[13.5px] font-semibold text-white dark:bg-zinc-50 dark:text-zinc-900">
-                    Phase {phase.number}
-                  </span>
-                  <span className="text-[13.5px] font-medium text-zinc-500 dark:text-zinc-400">
-                    {phase.courses.length}{" "}
-                    {phase.courses.length === 1 ? "course" : "courses"}
-                  </span>
-                </div>
-                <h2 className="mt-2 text-[19.5px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                  {phase.title}
-                </h2>
-                <p className="mt-1 text-[15.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {phase.summary}
-                </p>
-              </div>
+              {allExpanded ? "Collapse all" : "Expand all"}
+            </button>
+          </div>
+        </section>
 
-              {/* Expandable Course Cards */}
-              <div className="grid gap-3 md:grid-cols-2">
-                {phase.courses.map((course) => {
-                  const isOpen = Boolean(expandedCourses[course.id]);
-                  return (
-                    <div
-                      key={course.id}
-                      className={`rounded-xl border transition-all duration-200 ${
-                        isOpen
-                          ? "border-zinc-400 bg-zinc-50/80 shadow-xs dark:border-zinc-600 dark:bg-zinc-900/90"
-                          : "border-gray-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleCourse(course.id)}
-                        aria-expanded={isOpen}
-                        className="flex w-full cursor-pointer items-start justify-between gap-3 p-4 text-left"
-                      >
-                        <div className="space-y-1">
-                          <span className="inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-[12.5px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                            {course.tag}
-                          </span>
-                          <h3 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-50">
-                            {course.title}
-                          </h3>
-                        </div>
-                        <span className="mt-1 shrink-0 text-[15.5px] font-medium text-zinc-400">
-                          {isOpen ? "−" : "+"}
-                        </span>
-                      </button>
-
-                      {isOpen && (
-                        <div className="border-t border-gray-200/70 px-4 pt-3 pb-4 text-[13.5px] leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-300">
-                          {course.description}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+        {/* 4. Interactive Phase & Course Roadmap */}
+        <section className="space-y-6">
+          {filteredPhases.length === 0 ? (
+            <div className="rounded-2xl border border-gray-200 bg-white/95 p-8 text-center text-[15.5px] text-zinc-500 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-400">
+              No courses matched &ldquo;{searchQuery}&rdquo;. Try another keyword.
             </div>
-          ))
-        )}
-      </section>
-    </div>
-  </main>
-);
+          ) : (
+            filteredPhases.map((phase) => (
+              <div
+                key={phase.id}
+                className="rounded-2xl border border-gray-200 bg-white/95 p-6 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95"
+              >
+                {/* Phase Header */}
+                <div className="mb-5 border-b border-gray-100 pb-4 dark:border-zinc-800">
+                  <div className="flex items-center gap-2.5">
+                    <span className="rounded-md bg-zinc-900 px-2 py-0.5 text-[13.5px] font-semibold text-white dark:bg-zinc-50 dark:text-zinc-900">
+                      Phase {phase.number}
+                    </span>
+                    <span className="text-[13.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                      {phase.courses.length}{" "}
+                      {phase.courses.length === 1 ? "course" : "courses"}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-[19.5px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                    {phase.title}
+                  </h2>
+                  <p className="mt-1 text-[15.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {phase.summary}
+                  </p>
+                </div>
+
+                {/* Expandable Course Cards */}
+                <div className="grid gap-3 md:grid-cols-2">
+                  {phase.courses.map((course) => {
+                    const isOpen = Boolean(expandedCourses[course.id]);
+                    return (
+                      <div
+                        key={course.id}
+                        className={`rounded-xl border transition-all duration-200 ${
+                          isOpen
+                            ? "border-zinc-400 bg-zinc-50/80 shadow-xs dark:border-zinc-600 dark:bg-zinc-900/90"
+                            : "border-gray-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleCourse(course.id)}
+                          aria-expanded={isOpen}
+                          className="flex w-full cursor-pointer items-start justify-between gap-3 p-4 text-left"
+                        >
+                          <div className="space-y-1">
+                            <span className="inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-[12.5px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                              {course.tag}
+                            </span>
+                            <h3 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-50">
+                              {course.title}
+                            </h3>
+                          </div>
+                          <span className="mt-1 shrink-0 text-[15.5px] font-medium text-zinc-400">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="border-t border-gray-200/70 px-4 pt-3 pb-4 text-[13.5px] leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-300">
+                            {course.description}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+      </div>
+
+      {/* Resume Lightbox Modal (Same style as Certificates) */}
+      {resumeOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume"
+          onClick={() => setResumeOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-zinc-700 bg-white shadow-2xl dark:bg-zinc-950"
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-zinc-800">
+              <h3 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                Resume — {PROFILE_NAME}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setResumeOpen(false)}
+                aria-label="Close resume preview"
+                className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+              >
+                Close ✕
+              </button>
+            </div>
+
+            {/* Embedded PDF Preview */}
+            <div className="flex max-h-[calc(90vh-52px)] items-center justify-center overflow-auto bg-zinc-100 p-4 dark:bg-zinc-900">
+              <iframe
+                src={RESUME_PATH}
+                title="Resume"
+                className="h-[75vh] w-full rounded-lg border border-gray-200 bg-white dark:border-zinc-800"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Experience Zoom Modal */}
+      {experienceOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Experience"
+          onClick={() => setExperienceOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl transition-all duration-200 dark:border-zinc-800 dark:bg-zinc-950"
+            style={{ animation: "zoomInModal 0.2s ease-out" }}
+          >
+            <style>{`
+              @keyframes zoomInModal {
+                from {
+                  opacity: 0;
+                  transform: scale(0.92);
+                }
+                to {
+                  opacity: 1;
+                  transform: scale(1);
+                }
+              }
+            `}</style>
+
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3 dark:border-zinc-800">
+              <h2 className="text-[19.5px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                Experience
+              </h2>
+              <button
+                type="button"
+                onClick={() => setExperienceOpen(false)}
+                aria-label="Close experience modal"
+                className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+              >
+                Close ✕
+              </button>
+            </div>
+
+            <div className="py-10 text-center">
+              <p className="text-[15.5px] font-medium text-zinc-600 dark:text-zinc-300">
+                Updating soon...
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
 }

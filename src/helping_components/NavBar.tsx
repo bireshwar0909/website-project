@@ -19,6 +19,7 @@ export default function Navbar() {
   const router = useRouter();
   const [isDark, setIsDark] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [username, setUsername] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -27,16 +28,28 @@ export default function Navbar() {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  // Check if user is logged in using your existing API route
+  // Close the avatar dropdown whenever the page loads or route changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // Check if user is logged in and read their username
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await axios.get("/api/users/feedback", {
+        const res = await axios.get("/api/users/login", {
           headers: { "Cache-Control": "no-store" },
         });
         setIsAuthenticated(Boolean(res.data.isAuthenticated));
+        setUsername(
+          res.data.username ||
+            res.data.user?.username ||
+            res.data.user?.name ||
+            ""
+        );
       } catch {
         setIsAuthenticated(false);
+        setUsername("");
       }
     };
 
@@ -66,11 +79,8 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await axios.get("/api/users/logout");
-      setIsAuthenticated(false);
       setMenuOpen(false);
-      router.push("/navbar_components/myprofile"); // Redirect to a safe page after logout
-      router.refresh();
+      router.push("/auth_components/logout"); // Navigate to the logout page first
     } catch (err) {
       console.error("Logout failed:", err);
     }
@@ -91,6 +101,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setMenuOpen(false)}
                 className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm ${
                   isActive
                     ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
@@ -152,15 +163,21 @@ export default function Navbar() {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
               {isAuthenticated ? (
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="flex w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
-                >
-                  Logout
-                </button>
+                <div className="flex flex-col gap-1">
+                  <div className="truncate px-3 py-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200">
+                    Hi, {username || "User"}
+                  </div>
+                  <div className="mx-1 h-px bg-gray-200 dark:bg-zinc-800" />
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                  >
+                    Logout
+                  </button>
+                </div>
               ) : (
                 <div className="flex flex-col gap-0.5">
                   <Link

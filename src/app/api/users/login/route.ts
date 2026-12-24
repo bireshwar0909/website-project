@@ -59,3 +59,33 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
+
+export async function GET(request: NextRequest) {
+  try {
+    const token = request.cookies.get("token")?.value;
+
+    if (!token) {
+      return NextResponse.json({
+        isAuthenticated: false,
+        username: "",
+      });
+    }
+
+    const decoded = jwt.verify(token, process.env.TOKEN_SECRET!) as {
+      id: string;
+      username: string;
+      email: string;
+    };
+
+    return NextResponse.json({
+      isAuthenticated: true,
+      username: decoded.username,
+    });
+  } catch {
+    return NextResponse.json({
+      isAuthenticated: false,
+      username: "",
+    });
+  }
+}
