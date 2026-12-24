@@ -1,0 +1,399 @@
+# PERSONAL TECHNICAL CERTIFICATIONS & LEARNING PROFILE
+
+Total Courses Completed: 30 (via Udemy)
+
+Last Updated: December 2026
+
+
+
+## INSTRUCTIONS FOR AI ASSISTANT
+
+This file serves as a verified context document listing all 30 technical courses and certifications I have completed. When this file is uploaded, use the details below to answer questions about my technical skills, learning journey, programming languages, frameworks, tools, and career readiness accurately.
+
+
+
+---
+
+
+
+## SUMMARY OVERVIEW
+
+I have completed 30 comprehensive technical courses spanning seven major pillars of modern software engineering:
+
+1. Core Programming, Foundations & Problem Solving (5 courses)
+
+2. Full-Stack Web Development (7 courses)
+
+3. Databases & Data Management (2 courses)
+
+4. Mobile App Development (3 courses)
+
+5. Operating Systems, Cloud & DevOps (4 courses)
+
+6. Data Science, Machine Learning & Artificial Intelligence (8 courses)
+
+7. Emerging Technology / Blockchain (1 course)
+
+
+
+---
+
+
+
+## PHASE 1: CORE PROGRAMMING, FOUNDATIONS & PROBLEM SOLVING (5 Courses)
+
+
+
+1. C Programming For Beginners
+
+   - URL: https://www.udemy.com/course/c-programming-for-beginners-/
+
+   - Key Skills: C language, low-level programming, memory management, pointers, procedural programming, hardware-software interaction.
+
+
+
+2. Java: The Complete Java Developer Course
+
+   - URL: https://www.udemy.com/course/java-the-complete-java-developer-course/
+
+   - Key Skills: Java, object-oriented programming (OOP), enterprise software development, collections, generics, concurrency.
+
+
+
+3. Data Structures and Algorithms: Deep Dive Using Java
+
+   - URL: https://www.udemy.com/course/data-structures-and-algorithms-deep-dive-using-java/
+
+   - Key Skills: Arrays, linked lists, stacks, queues, trees, graphs, hash tables, sorting and searching algorithms, Big-O time/space complexity, technical interview problem solving.
+
+
+
+4. 100 Days of Code: The Complete Python Pro Bootcamp
+
+   - URL: https://www.udemy.com/course/100-days-of-code/
+
+   - Key Skills: Python programming, scripting, automation, data analysis, web scraping, Flask/web basics, building 100 hands-on projects.
+
+
+
+5. The Git & GitHub Bootcamp
+
+   - URL: https://www.udemy.com/course/git-and-github-bootcamp/
+
+   - Key Skills: Version control, Git CLI, branching, merging, rebasing, pull requests, GitHub collaboration workflows.
+
+
+
+---
+
+
+
+## PHASE 2: FULL-STACK WEB DEVELOPMENT (7 Courses)
+
+
+
+6. The Web Developer Bootcamp
+
+   - URL: https://www.udemy.com/course/the-web-developer-bootcamp/
+
+   - Key Skills: HTML5, CSS3, JavaScript fundamentals, DOM manipulation, Express.js, basic backend and database integration.
+
+
+
+7. The Advanced Web Developer Bootcamp
+
+   - URL: https://www.udemy.com/course/the-advanced-web-developer-bootcamp/
+
+   - Key Skills: Advanced CSS/animations, asynchronous JavaScript, modern front-end workflows, React/D3/full-stack patterns.
+
+
+
+8. React - The Complete Guide (incl. Redux)
+
+   - URL: https://www.udemy.com/course/react-the-complete-guide-incl-redux/
+
+   - Key Skills: React.js, Hooks, Redux/state management, React Router, Next.js basics, building single-page applications (SPAs).
+
+
+
+9. The Complete Guide to Angular
+
+   - URL: https://www.udemy.com/course/the-complete-guide-to-angular-2/
+
+   - Key Skills: Angular, TypeScript, components, services, dependency injection, RxJS, enterprise front-end architecture.
+
+
+
+10. NodeJS - The Complete Guide
+
+    - URL: https://www.udemy.com/course/nodejs-the-complete-guide/
+
+    - Key Skills: Node.js, Express.js, REST APIs, GraphQL, authentication/security, server-side rendering, backend architecture.
+
+
+
+11. React, NodeJS, Express & MongoDB - The MERN Fullstack Guide
+
+    - URL: https://www.udemy.com/course/react-nodejs-express-mongodb-the-mern-fullstack-guide/
+
+    - Key Skills: End-to-end MERN stack development, full-stack state management, API integration, authentication, cloud deployment.
+
+
+
+12. Django & DRF Project (E-commerce)
+
+    - URL: https://www.udemy.com/course/django-drf-project-ecommerce/
+
+    - Key Skills: Python, Django, Django REST Framework (DRF), e-commerce backend architecture, carts, orders, API serialization.
+
+
+
+---
+
+
+
+## PHASE 3: DATABASES & DATA MANAGEMENT (2 Courses)
+
+
+
+13. The Ultimate MySQL Bootcamp: Go from SQL Beginner to Expert
+
+    - URL: https://www.udemy.com/course/the-ultimate-mysql-bootcamp-go-from-sql-beginner-to-expert/
+
+    - Key Skills: MySQL, SQL queries, joins, aggregations, relational database design, schema modeling, data analysis.
+
+
+
+14. MongoDB - The Complete Developer's Guide
+
+    - URL: https://www.udemy.com/course/mongodb-the-complete-developers-guide/
+
+    - Key Skills: MongoDB, NoSQL document modeling, CRUD operations, aggregation framework, indexing, performance optimization.
+
+
+
+---
+
+
+
+## PHASE 4: MOBILE APP DEVELOPMENT (3 Courses)
+
+
+
+15. Learn Flutter & Dart to Build iOS & Android Apps
+
+    - URL: https://www.udemy.com/course/learn-flutter-dart-to-build-ios-android-apps/
+
+    - Key Skills: Flutter, Dart, cross-platform mobile UI development for both iOS and Android from a single codebase.
+
+
+
+16. Android Kotlin Developer
+
+    - URL: https://www.udemy.com/course/android-kotlin-developer/
+
+    - Key Skills: Kotlin, native Android app development, Android Studio, Jetpack components, mobile app architecture.
+
+
+
+17. iOS & Swift - The Complete iOS App Development Bootcamp
+
+    - URL: https://www.udemy.com/course/ios-13-app-development-bootcamp/
+
+    - Key Skills: Swift, Xcode, native iOS app development for iPhone and iPad, UIKit/SwiftUI fundamentals.
+
+
+
+---
+
+
+
+## PHASE 5: OPERATING SYSTEMS, CLOUD & DEVOPS (4 Courses)
+
+
+
+18. Complete Linux Training Course to Get Your Dream IT Job
+
+    - URL: https://www.udemy.com/course/complete-linux-training-course-to-get-your-dream-it-job/
+
+    - Key Skills: Linux system administration, bash/command-line operations, user permissions, networking, server management.
+
+
+
+19. Docker Mastery
+
+    - URL: https://www.udemy.com/course/docker-mastery/
+
+    - Key Skills: Docker, containerization, Dockerfiles, Docker Compose, container networking, multi-stage builds.
+
+
+
+20. Learn DevOps: The Complete Kubernetes Course
+
+    - URL: https://www.udemy.com/course/learn-devops-the-complete-kubernetes-course/
+
+    - Key Skills: Kubernetes, container orchestration, pods, deployments, services, autoscaling, cluster management.
+
+
+
+21. GitLab CI Pipelines: CI/CD and DevOps for Beginners
+
+    - URL: https://www.udemy.com/course/gitlab-ci-pipelines-ci-cd-and-devops-for-beginners/
+
+    - Key Skills: GitLab CI/CD, automated testing, continuous integration, continuous deployment pipelines.
+
+
+
+---
+
+
+
+## PHASE 6: DATA SCIENCE, MACHINE LEARNING & ARTIFICIAL INTELLIGENCE (8 Courses)
+
+
+
+22. The Data Science Course: Complete Data Science Bootcamp
+
+    - URL: https://www.udemy.com/course/the-data-science-course-complete-data-science-bootcamp/
+
+    - Key Skills: Mathematics, statistics, probability, Python for data science, data visualization, predictive modeling.
+
+
+
+23. Machine Learning A-Z
+
+    - URL: https://www.udemy.com/course/machinelearning/
+
+    - Key Skills: Supervised and unsupervised learning, regression, classification, clustering, model evaluation, Scikit-Learn.
+
+
+
+24. Deep Learning A-Z
+
+    - URL: https://www.udemy.com/course/deeplearning/
+
+    - Key Skills: Artificial Neural Networks (ANN), Convolutional Neural Networks (CNN), Recurrent Neural Networks (RNN), Self-Organizing Maps.
+
+
+
+25. PyTorch for Deep Learning
+
+    - URL: https://www.udemy.com/course/pytorch-for-deep-learning/
+
+    - Key Skills: PyTorch, tensors, autograd, neural network training loops, computer vision, transfer learning.
+
+
+
+26. Artificial Intelligence A-Z
+
+    - URL: https://www.udemy.com/course/artificial-intelligence-az/
+
+    - Key Skills: Core AI algorithms, reinforcement learning, Q-learning, deep Q-learning, intelligent decision-making systems.
+
+
+
+27. LLM Engineering: Master AI and Large Language Models
+
+    - URL: https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/
+
+    - Key Skills: Large Language Models (LLMs), prompt engineering, RAG (Retrieval-Augmented Generation), fine-tuning, AI application development.
+
+
+
+28. The Complete Agentic AI Engineering Course
+
+    - URL: https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/
+
+    - Key Skills: Autonomous AI agents, tool calling, multi-step planning, orchestration frameworks, agentic workflows.
+
+
+
+29. Generative and Agentic AI in Production
+
+    - URL: https://www.udemy.com/course/generative-and-agentic-ai-in-production/
+
+    - Key Skills: Deploying, monitoring, scaling, optimizing, and securing Generative AI and Agentic AI systems in production.
+
+
+
+---
+
+
+
+## PHASE 7: EMERGING TECHNOLOGY (1 Course)
+
+
+
+30. Build Your Own Blockchain A-Z
+
+    - URL: https://www.udemy.com/course/build-your-blockchain-az/
+
+    - Key Skills: Blockchain fundamentals, decentralized ledgers, cryptographic hashing, smart contracts, cryptocurrency mechanics.
+
+
+
+---
+
+
+
+## TARGET ROLES & CAPABILITIES
+
+Based on these 30 certifications, I have foundational to advanced training aligned with:
+
+- Full-Stack Web Developer (MERN, Django, Angular)
+
+- AI / ML & LLM Engineer (PyTorch, Deep Learning, LLMs, Agentic AI)
+
+- Mobile App Developer (Flutter, Android/Kotlin, iOS/Swift)
+
+- DevOps & Cloud Engineer (Linux, Docker, Kubernetes, GitLab CI/CD)
+
+- Backend / Software Engineer (Java, DSA, Python, C, SQL/NoSQL)
+
+================================================================================
+SECTION 8: ACADEMIC BACKGROUND & EDUCATION
+================================================================================
+
+1. Sri Sri University
+   - Degree: Bachelor of Technology (B.Tech) in Computer Science
+   - Duration: Sep 2021 – Jun 2025
+   - Grade: CGPA 8.10 (Outstanding+, First Division with Distinction)
+   - Activities & Societies: IT Club
+   - Summary: Dedicated college years to exploring diverse programming languages,
+     frameworks, and modern software technologies. Completed two industry
+     internships during the degree, applying classroom and self-taught skills
+     to live projects while building strong technical and communication
+     foundations.
+   - Core Skills: Collaboration, Teamwork, Software Engineering, Technical
+     Communication
+
+2. Kendriya Vidyalaya Karimganj
+   - Stream / Subjects: Science (Physics, Chemistry), Political Science,
+     Mathematics, English, Hindi, Computer Science
+   - Duration: Apr 2008 – Mar 2020
+   - Activities & Societies: Vice School Captain
+   - Summary: Assisted the School Captain in organizing and leading school-wide
+     events, coordinating between teachers and students, managing logistics, and
+     mentoring younger students to help them settle into the school environment.
+   - Core Skills: Leadership, Communication, Event Coordination, Mentoring
+
+================================================================================
+SECTION 9: INTERNSHIP & WORK EXPERIENCE
+================================================================================
+
+1. Back End Developer Intern — Sumeru Solutions
+   - Duration: Jun 2023 – Aug 2023 (3 months)
+   - Location: Bengaluru, Karnataka, India (Remote)
+   - Responsibilities: Designed and developed RESTful APIs using Django REST
+     Framework (DRF) and Python.
+   - Key Technologies / Skills: Python, Django REST Framework, REST APIs,
+     Backend Development, English
+
+2. Web Developer Intern — Swami Integrator & Consultants LLP
+   - Duration: Sep 2023 (1 month)
+   - Location: Surat, Gujarat, India (Remote)
+   - Responsibilities: Contributed to designing and enhancing the company's web
+     interfaces using core front-end technologies.
+   - Key Technologies / Skills: HTML, CSS (Cascading Style Sheets), JavaScript,
+     UI/Front-End Development
+   - Reference Document: Swami Integrator and Consultants.pdf
