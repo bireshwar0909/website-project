@@ -32,16 +32,16 @@ export default function ThemeSwitcher() {
   return (
     <div
       ref={menuRef}
-      className={`fixed bottom-6 z-50 ${
-        isHome ? "left-1/2 -translate-x-1/2" : "right-6"
+      className={`fixed bottom-4 z-50 sm:bottom-6 ${
+        isHome ? "left-1/2 -translate-x-1/2" : "right-4 sm:right-6"
       }`}
     >
       {/* Dropdown Menu (opens upward) */}
       {open && (
         <div
-          className={`absolute bottom-14 w-44 rounded-2xl border border-gray-200 bg-white/95 p-1.5 shadow-xl backdrop-blur-md transition-all dark:border-zinc-800 dark:bg-zinc-950/95 ${
+          className={`absolute bottom-14 w-52 max-w-[calc(100vw-2rem)] rounded-2xl border border-gray-200 bg-white/95 p-1.5 shadow-xl backdrop-blur-md transition-all dark:border-zinc-800 dark:bg-zinc-950/95 ${
             isHome
-              ? "left-1/2 -translate-x-1/2 origin-bottom"
+              ? "left-1/2 origin-bottom -translate-x-1/2"
               : "right-0 origin-bottom-right"
           }`}
         >
@@ -89,7 +89,7 @@ export default function ThemeSwitcher() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Choose app theme"
         aria-expanded={open}
-        className="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 bg-white/90 px-4 py-2.5 text-sm font-medium text-zinc-800 shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100"
+        className="flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white/90 px-4 py-2.5 text-sm font-medium text-zinc-800 shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100"
       >
         <svg
           className="h-4 w-4 shrink-0"

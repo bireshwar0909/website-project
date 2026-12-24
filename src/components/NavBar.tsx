@@ -77,50 +77,58 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-6 left-1/2 z-30 w-[calc(100%-2rem)] max-w-fit -translate-x-1/2">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-30 flex justify-center px-3 sm:top-6 sm:px-4">
       <nav
         aria-label="Primary navigation"
-        className="flex flex-wrap items-center justify-center gap-1 rounded-full border border-gray-200 bg-white/90 px-2 py-2 shadow-md backdrop-blur-md transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/90"
+        className="pointer-events-auto flex max-w-full items-center gap-1 rounded-full border border-gray-200 bg-white/90 px-2 py-2 shadow-md backdrop-blur-md transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/90"
       >
-        {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href;
+        {/* Scrollable Links & Toggle (keeps dropdown unclipped) */}
+        <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.href;
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                isActive
-                  ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
-                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
-              }`}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm ${
+                  isActive
+                    ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+
+          {/* Divider */}
+          <div className="mx-1 h-5 w-px shrink-0 bg-gray-200 dark:bg-zinc-800" />
+
+          {/* Labeled Theme Toggle Switch */}
+          <div className="flex shrink-0 items-center gap-1.5 px-1">
+            <span className="text-xs font-medium whitespace-nowrap text-zinc-600 dark:text-zinc-300">
+              {isDark ? "Dark" : "Light"}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isDark}
+              aria-label="Toggle dark mode"
+              onClick={toggleTheme}
+              className="inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-zinc-200 p-0.5 transition-colors duration-200 dark:bg-zinc-800"
             >
-              {item.label}
-            </Link>
-          );
-        })}
+              <span
+                className={`h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 dark:bg-zinc-950 ${
+                  isDark ? "translate-x-5" : "translate-x-0"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
 
-        {/* Divider */}
-        <div className="mx-1 h-5 w-px bg-gray-200 dark:bg-zinc-800" />
-
-        {/* Theme Toggle Switch */}
-        <button
-          type="button"
-          role="switch"
-          aria-checked={isDark}
-          aria-label="Toggle dark mode"
-          onClick={toggleTheme}
-          className="inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-zinc-200 p-0.5 transition-colors duration-200 dark:bg-zinc-800"
-        >
-          <span
-            className={`h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 dark:bg-zinc-950 ${
-              isDark ? "translate-x-5" : "translate-x-0"
-            }`}
-          />
-        </button>
-
-        {/* Avatar Dropdown */}
-        <div className="relative ml-1.5" ref={dropdownRef}>
+        {/* Avatar Dropdown (OUTSIDE overflow-x-auto so it never clips) */}
+        <div className="relative ml-1.5 shrink-0" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -144,7 +152,7 @@ export default function Navbar() {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 mt-2 w-40 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
               {isAuthenticated ? (
                 <button
                   type="button"
