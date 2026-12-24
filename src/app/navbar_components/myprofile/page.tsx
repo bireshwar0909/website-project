@@ -33,6 +33,21 @@ interface Phase {
   courses: Course[];
 }
 
+interface ExperienceItem {
+  _id: string;
+  role: string;
+  company: string;
+  type?: string;
+  period: string;
+  duration?: string;
+  location?: string;
+  mode?: string;
+  description: string;
+  skills: string[];
+  attachmentLabel?: string;
+  attachmentUrl?: string;
+}
+
 const PILLARS = [
   {
     id: "cs",
@@ -359,6 +374,33 @@ export default function MyProfilePage() {
   const [expandedCourses, setExpandedCourses] = useState<Record<string, boolean>>({});
   const [resumeOpen, setResumeOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
+
+  // Experience state fetched from MongoDB (/api/experience)
+  const [experiences, setExperiences] = useState<ExperienceItem[]>([]);
+  const [expLoading, setExpLoading] = useState(true);
+  const [expError, setExpError] = useState("");
+
+  // Fetch experiences on mount
+  useEffect(() => {
+    const fetchExperiences = async () => {
+      try {
+        setExpLoading(true);
+        const res = await fetch("/api/admin/addexperience", { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok) {
+          setExpError(data.error || "Failed to load experience.");
+          return;
+        }
+        setExperiences(Array.isArray(data.experiences) ? data.experiences : []);
+      } catch {
+        setExpError("Could not load experience.");
+      } finally {
+        setExpLoading(false);
+      }
+    };
+
+    fetchExperiences();
+  }, []);
 
   // Close open modals with the Escape key
   useEffect(() => {
@@ -793,7 +835,7 @@ export default function MyProfilePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl transition-all duration-200 dark:border-zinc-800 dark:bg-zinc-950"
+            className="relative w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl transition-all duration-200 dark:border-zinc-800 dark:bg-zinc-950"
             style={{ animation: "zoomInModal 0.2s ease-out" }}
           >
             <style>{`
@@ -823,10 +865,77 @@ export default function MyProfilePage() {
               </button>
             </div>
 
-            <div className="py-10 text-center">
-              <p className="text-[15.5px] font-medium text-zinc-600 dark:text-zinc-300">
-                Updating soon...
-              </p>
+            <div className="mt-4 max-h-[70vh] space-y-4 overflow-y-auto pr-1">
+              {expLoading ? (
+                <p className="py-10 text-center text-[15.5px] text-zinc-500 dark:text-zinc-400">
+                  Loading experience...
+                </p>
+              ) : expError ? (
+                <p className="py-10 text-center text-[15.5px] text-red-600 dark:text-red-400">
+                  {expError}
+                </p>
+              ) : experiences.length === 0 ? (
+                <p className="py-10 text-center text-[15.5px] font-medium text-zinc-600 dark:text-zinc-300">
+                  Updating soon...
+                </p>
+              ) : (
+                experiences.map((exp) => (
+                  <div
+                    key={exp._id}
+                    className="rounded-xl border border-gray-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/60"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-[15.5px] font-semibold text-zinc-900 dark:text-zinc-50">
+                          {exp.role}
+                        </h3>
+                        <p className="text-[13.5px] font-medium text-zinc-600 dark:text-zinc-300">
+                          {exp.company}
+                          {exp.type ? ` · ${exp.type}` : ""}
+                        </p>
+                      </div>
+                      <span className="rounded-md bg-zinc-200/80 px-2 py-0.5 text-[12px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                        {exp.period}
+                        {exp.duration ? ` · ${exp.duration}` : ""}
+                      </span>
+                    </div>
+
+                    {(exp.location || exp.mode) && (
+                      <p className="mt-1 text-[12.5px] text-zinc-500 dark:text-zinc-400">
+                        {[exp.location, exp.mode].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                      {exp.description}
+                    </p>
+
+                    {exp.skills && exp.skills.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {exp.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-md bg-zinc-100 px-2 py-0.5 text-[12px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {exp.attachmentUrl && (
+                      <a
+                        href={exp.attachmentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-900 underline underline-offset-4 hover:text-zinc-600 dark:text-zinc-100 dark:hover:text-zinc-300"
+                      >
+                        {exp.attachmentLabel || "View attachment"} ↗
+                      </a>
+                    )}
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
