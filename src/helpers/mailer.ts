@@ -2,11 +2,9 @@ import nodemailer from "nodemailer";
 import User from "@/models/userModel";
 import bcryptjs from "bcryptjs";
 
-const success = "auth_components/emailverificationsuccess";
-
 export const sendEmail = async ({ email, emailType, userId }: any) => {
   try {
-    // create a hashed token
+    // Create a hashed token
     const hashedToken = await bcryptjs.hash(userId.toString(), 10);
 
     if (emailType === "VERIFY") {
@@ -29,18 +27,22 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
       },
     });
 
+    const isVerify = emailType === "VERIFY";
+    const routePath = isVerify
+      ? "auth_components/emailverificationsuccess"
+      : "auth_components/restpassword";
+
     const baseUrl = (process.env.DOMAIN || "").trim().replace(/\/+$/, "");
     const encodedToken = encodeURIComponent(hashedToken);
-    const actionUrl = `${baseUrl}/${success}?token=${encodedToken}`;
+    const actionUrl = `${baseUrl}/${routePath}?token=${encodedToken}`;
 
-    const isVerify = emailType === "VERIFY";
     const subject = isVerify
       ? "Verify your email address"
       : "Reset your password";
     const actionText = isVerify ? "verify your email" : "reset your password";
 
     const mailOptions = {
-      from: `"Bireshwar" <${process.env.EMAIL_USER}>`,
+      from: `"Server" <${process.env.EMAIL_USER}>`,
       to: email,
       subject,
       text: `Please ${actionText} by opening this link in your browser:\n\n${actionUrl}\n\nThis link will expire in 1 hour.`,

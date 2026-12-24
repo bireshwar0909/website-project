@@ -44,6 +44,9 @@ export default function EmailVerifiedPage() {
     }
   }, [token]);
 
+
+
+  
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gray-100 px-4 py-12 transition-colors duration-200 dark:bg-zinc-900">
       {/* Bouncing Background Shapes */}

@@ -426,3 +426,11 @@ html[data-theme="terminal"] header nav a {
   padding-right: 0.75rem !important;
   font-size: 0.8125rem !important;
 }
+
+/* Fix character eyes visibility on Liquid Glass theme */
+html[data-theme="liquid-glass"] .animate-blink {
+  background: #09090b !important; /* Solid dark eyes to contrast against the gray face */
+  background-color: #09090b !important;
+  box-shadow: none !important;
+  border: none !important;
+}

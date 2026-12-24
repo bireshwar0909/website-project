@@ -7,10 +7,8 @@ import toast from "react-hot-toast";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
   // Optional: pre-fill email if passed via ?email=... in the URL
@@ -23,7 +21,7 @@ export default function ForgotPasswordPage() {
     }
   }, []);
 
-  const handleReset = async (e: React.FormEvent) => {
+  const handleSendLink = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -32,32 +30,20 @@ export default function ForgotPasswordPage() {
       return;
     }
 
-    if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      toast.error("Passwords do not match.");
-      return;
-    }
-
     try {
       setLoading(true);
-
-      // 1. Fetch user details to confirm the account exists
-      await axios.get(`/api/users/forgotpassword?email=${encodeURIComponent(email.trim())}`);
-
-      // 2. Update the password
       await axios.post("/api/users/forgotpassword", {
         email: email.trim(),
-        password,
       });
 
-      setSuccess(true);
-      toast.success("Password changed successfully!");
+      setSent(true);
+      toast.success("Reset password link shared. Please check your mail.");
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       const errorMessage =
         err.response?.data?.error ||
         err.message ||
-        "Failed to reset password.";
+        "Failed to send reset password link.";
       setError(errorMessage);
       toast.error(errorMessage);
     } finally {
@@ -65,7 +51,7 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  const buttonDisabled = !email.trim() || !password || !confirmPassword || loading;
+  const buttonDisabled = !email.trim() || loading;
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gray-100 px-4 py-12 transition-colors duration-200 dark:bg-zinc-900">
@@ -102,7 +88,7 @@ export default function ForgotPasswordPage() {
 
       {/* Main Card */}
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-gray-200 bg-white/95 p-8 shadow-sm backdrop-blur-xs transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/95">
-        {success ? (
+        {sent ? (
           <div className="text-center">
             <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900">
               <svg
@@ -110,30 +96,33 @@ export default function ForgotPasswordPage() {
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                strokeWidth={2.5}
+                strokeWidth={2}
               >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M5 13l4 4L19 7"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                 />
               </svg>
             </div>
 
             <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Password changed successfully
+              Reset password link shared
             </h1>
             <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              Your password has been updated. You can now log in with your new
-              password.
+              Please check your mail ({" "}
+              <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                {email}
+              </span>{" "}
+              ) for the password reset link.
             </p>
 
-            <div className="mt-8">
+            <div className="mt-8 space-y-3">
               <Link
                 href="/auth_components/login"
                 className="flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
               >
-                Log in
+                Back to log in
               </Link>
             </div>
           </div>
@@ -141,14 +130,15 @@ export default function ForgotPasswordPage() {
           <>
             <div className="mb-8 text-center">
               <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                {loading ? "Resetting..." : "Reset your password"}
+                {loading ? "Sending link..." : "Forgot password?"}
               </h1>
               <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-                Enter your email and choose a new password below.
+                Enter your email address and we&apos;ll send you a link to reset
+                your password.
               </p>
             </div>
 
-            <form onSubmit={handleReset} className="space-y-5">
+            <form onSubmit={handleSendLink} className="space-y-5">
               <div>
                 <label
                   htmlFor="email"
@@ -167,42 +157,6 @@ export default function ForgotPasswordPage() {
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="password"
-                  className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-                >
-                  New password
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="confirm-password"
-                  className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300"
-                >
-                  Confirm password
-                </label>
-                <input
-                  id="confirm-password"
-                  type="password"
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/20"
-                />
-              </div>
-
               {error && (
                 <p className="text-sm text-red-500 dark:text-red-400">
                   {error}
@@ -215,7 +169,7 @@ export default function ForgotPasswordPage() {
                   disabled={buttonDisabled}
                   className="w-full cursor-pointer rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
                 >
-                  {loading ? "Resetting..." : "Reset your password"}
+                  {loading ? "Sending..." : "Send reset link"}
                 </button>
 
                 <Link
