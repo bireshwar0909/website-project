@@ -30,7 +30,7 @@ export const sendEmail = async ({ email, emailType, userId }: any) => {
     const isVerify = emailType === "VERIFY";
     const routePath = isVerify
       ? "auth_components/emailverificationsuccess"
-      : "auth_components/restpassword";
+      : "auth_components/resetpassword";
 
     const baseUrl = (process.env.DOMAIN || "").trim().replace(/\/+$/, "");
     const encodedToken = encodeURIComponent(hashedToken);

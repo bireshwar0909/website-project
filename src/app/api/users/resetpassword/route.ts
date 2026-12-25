@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
 
     if (!token || !password) {
       return NextResponse.json(
-        { error: "Token and new password are required." },
+        { error: "No Token" },
         { status: 400 }
       );
     }
