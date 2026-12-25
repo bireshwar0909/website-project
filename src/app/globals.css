@@ -556,3 +556,27 @@ html.dark[data-theme="crimson"] button[role="switch"] {
 html.dark[data-theme="crimson"] button[role="switch"] span {
   background: #ff2e2e !important;
 }
+
+
+/* 10. Fix secondary/outline buttons & links (e.g., "Visit welcome page") */
+html[data-theme="terminal"] a[class*="border"],
+html[data-theme="terminal"] button[class*="border"],
+html[data-theme="terminal"] a[class*="bg-white"],
+html[data-theme="terminal"] button[class*="bg-white"],
+html[data-theme="terminal"] a[class*="bg-zinc-50"],
+html[data-theme="terminal"] button[class*="bg-zinc-50"] {
+  background: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="terminal"] a[class*="border"]:hover,
+html[data-theme="terminal"] button[class*="border"]:hover,
+html[data-theme="terminal"] a[class*="bg-white"]:hover,
+html[data-theme="terminal"] button[class*="bg-white"]:hover,
+html[data-theme="terminal"] a[class*="bg-zinc-50"]:hover,
+html[data-theme="terminal"] button[class*="bg-zinc-50"]:hover {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: #34d399 !important;
+  color: #d1fae5 !important;
+}

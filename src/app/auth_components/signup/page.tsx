@@ -155,7 +155,7 @@ export default function SignupPage() {
               className="w-full cursor-pointer rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
             >
               {buttonDisabled
-                ? "No signup"
+                ? "Create Account"
                 : loading
                   ? "Creating Account"
                   : "Create Account"}

@@ -93,7 +93,7 @@ export default function Navbar() {
         className="pointer-events-auto flex max-w-full items-center gap-1 rounded-full border border-gray-200 bg-white/90 px-2 py-2 shadow-md backdrop-blur-md transition-colors duration-200 dark:border-zinc-800 dark:bg-zinc-950/90"
       >
         {/* Scrollable Links & Toggle (keeps dropdown unclipped) */}
-        <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
 
