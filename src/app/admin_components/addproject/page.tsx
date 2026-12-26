@@ -95,7 +95,7 @@ export default function AddProjectPage() {
             </p>
           </div>
           <Link
-            href="/projects"
+            href="/navbar_components/projects"
             className="rounded-lg border border-gray-300 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
           >
             View Projects
